@@ -3,20 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f4a259" />
+    <meta name="theme-color" content="#000000" />
     <meta
       name="description"
-      content="A full-screen animated shader-style gradient."
+      content="A full-screen animated shader gradient."
     />
     <title>Shader Gradient</title>
     <link rel="icon" href="public/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="assets/index-C67FJ5Ec.css" />
+    <link rel="modulepreload" href="assets/rolldown-runtime-S-ySWqyJ.js" />
+    <link rel="modulepreload" href="assets/framework-DC_sNd-Z.js" />
+    <link rel="modulepreload" href="assets/ShaderBackdrop-ceu85qDj.js" />
   </head>
   <body>
-    <main class="gradient-stage" aria-label="Shader gradient">
-      <div class="gradient-field" aria-hidden="true"></div>
-      <div class="grain" aria-hidden="true"></div>
+    <main class="site-shell">
+      <div id="shader-root">
+        <div class="shader-backdrop" aria-hidden="true"></div>
+      </div>
       <h1>Shader Gradient</h1>
     </main>
+    <script type="module">
+      import {
+        a as reactFactory,
+        t as reactDomClientFactory,
+      } from "./assets/framework-DC_sNd-Z.js";
+      import { ShaderBackdrop } from "./assets/ShaderBackdrop-ceu85qDj.js";
+
+      const React = reactFactory();
+      const ReactDOMClient = reactDomClientFactory();
+      const root = document.getElementById("shader-root");
+      ReactDOMClient.hydrateRoot(root, React.createElement(ShaderBackdrop), {
+        onRecoverableError() {},
+      });
+    </script>
   </body>
 </html>
